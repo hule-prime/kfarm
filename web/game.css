@@ -1,0 +1,142 @@
+*{box-sizing:border-box}
+body{margin:0;background:#233e32;display:grid;place-items:center;min-height:100dvh;font: bold 15px system-ui;color:#523115}
+main{width:min(800px,100vw,129.03226dvh);aspect-ratio:800/620;background:var(--bg) center/contain no-repeat;position:relative;isolation:isolate;box-shadow:0 0 50px #19270c66;container-type:size;overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;transition:filter .15s,scale .15s;border:2px solid #995125;background:linear-gradient(#fffdec,#ffe7ae);box-shadow:inset 0 2px white,0 3px #743d1e,0 5px 8px #4e310c42;padding:9px 14px;border-radius:16px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:hover{filter:brightness(1.09);scale:1.04}
+button:active{scale:.96}
+header,footer,aside,nav{display:flex;gap:7px;align-items:center}
+header,footer,aside{position:absolute;z-index:50}
+header{top:2%;left:2%;right:2%;justify-content:space-between}
+footer{bottom:2%;left:50%;transform:translateX(-50%);white-space:nowrap}
+footer button,aside button{flex-direction:column;font-size:clamp(11px,1.2cqw,15px);padding:6px 10px;min-width:7cqw;gap:2px}
+aside{right:2%;top:18%;flex-direction:column;gap:12px}
+svg{width:22px;height:22px;stroke-width:2.4}
+footer svg,aside svg{width:clamp(20px,3cqw,35px);height:clamp(20px,3cqw,35px);color:#814116;fill:#ffbd49}
+.active,.green{background:linear-gradient(#a4df36,#4a991e);color:white;text-shadow:0 2px #36711e;box-shadow:inset 0 2px #ddff89,0 3px #713915}
+.green svg,.active svg{color:white;fill:#5a9b26}
+.user,.coin{background:#65351def;color:#ffdf64;box-shadow:inset 0 0 0 2px #ffc861,0 3px 6px #0003;border-radius:28px}
+.user svg,.coin svg{fill:orange}small{color:white}
+.plot{position:absolute;width:19.3%;height:12.2%;transform:translate(-50%,-50%);padding:0;border:none;background:none;box-shadow:none;display:block}
+.soil{position:absolute;inset:0;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);pointer-events:auto}
+.plot{pointer-events:none}
+.plot:hover .soil{filter:brightness(1.25)}
+.plot img{position:absolute;bottom:34%;height:132%;width:72%;left:14%;object-fit:scale-down;object-position:center bottom;filter:drop-shadow(0 4px 2px #321b0e55);pointer-events:auto}
+
+.plot b.ready{background:#548c1c;border:1px solid #fff2a7}
+.k1 .soil{background:radial-gradient(#bedf51,#65a62b)}
+dialog{width:min(680px,96vw);max-height:85dvh;background:#fff6db;color:inherit;border:4px solid #a05826;border-radius:25px;padding:20px;box-shadow:0 10px 30px #30220577}
+dialog::backdrop{background:#11261680;backdrop-filter:blur(3px)}
+.close{position:absolute;right:14px;top:10px;padding:1px 11px;font-size:25px}
+h2{margin:0 42px 16px 0;font-size:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:10px;max-height:51dvh;overflow:auto;padding:6px}
+.grid button{flex-direction:column;font-size:13px;padding:6px}
+.grid img{height:72px;max-width:100%;object-fit:scale-down}
+input{width:100%;padding:10px;border:2px solid #deab66;border-radius:12px;margin-bottom:10px}
+article>button{margin:5px}
+#toast{position:absolute;top:17%;left:50%;transform:translateX(-50%);background:#33220edd;color:white;border-radius:25px;padding:9px 18px;pointer-events:none;z-index:100;text-align:center}
+#toast:empty{display:none}
+@media(max-width:850px),(max-height:550px){header button,footer button,aside button{font-size:11px;padding:5px;gap:1px;border-radius:11px}header svg{width:17px;height:17px}header,footer,nav{gap:3px}small{display:none}aside{gap:6px}}
+@media(max-width:620px) and (orientation:portrait){main{height:calc(77.5vw + 220px);background-size:100% auto;background-color:#315639}#field{position:absolute;inset:110px 0}nav{position:absolute;top:125%;left:50%;transform:translateX(-50%);white-space:nowrap}footer{display:grid;grid-template-columns:repeat(4,1fr);width:96%}aside{top:15%}.plot img{height:100%}}
+.plot img{pointer-events:none}
+.plot:hover .soil{filter:brightness(1.35)}
+
+.plot img{bottom:32%;height:125%}
+#field.k0{--land:url(assets/land-soil.png);--wet:url(assets/land-soil-wet.png)}
+#field.k0.red{--land:url(assets/land-red.png);--wet:url(assets/land-red-wet.png)}
+#field.k0.black{--land:url(assets/land-black.png);--wet:url(assets/land-black-wet.png)}
+.k0 .plot .soil{background:transparent;clip-path:none;pointer-events:none;filter:none;inset:-2.7% -2%}
+.k0 .plot .soil:before{content:"";position:absolute;inset:0;background:var(--land) center/100% 100% no-repeat}
+.k0 .plot .soil:after{content:"";position:absolute;inset:2%;pointer-events:auto;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.k0 .plot.wet .soil:before{background-image:var(--wet)}
+.k0 .plot.locked .soil:before{background-image:url(assets/land-grass.png)}
+.k0 .plot:hover .soil{filter:brightness(1.1)}
+
+@keyframes swim{from{translate:-7% 1%}to{translate:7% -6%}}
+article>img{max-height:100px;max-width:160px}
+@media(max-width:620px) and (orientation:portrait){aside{gap:4px}aside button{font-size:10px;padding:3px}aside svg{height:16px}.plot img{height:88%}}
+.plot img[src$=".png"],.plot img[src$=".jpg"]{width:35%;left:32.5%;height:auto;aspect-ratio:1;object-fit:scale-down;object-position:center;background:#fff5cb;border:2px solid #a06527;border-radius:50%;padding:4px}
+.grid img[src$=".png"]{height:36px;margin:18px}
+.k1 .plot img{max-height:106%}
+.plot>span:not(.soil){position:absolute;left:40%;bottom:42%;font-size:22px}
+.user{position:relative;overflow:hidden;padding-bottom:12px}
+.user:after{content:"";position:absolute;bottom:3px;left:9%;width:82%;height:5px;border-radius:8px;background:linear-gradient(90deg,#ace942 var(--progress),#341b13 var(--progress));transition:background .4s}
+
+.plot.locked:before{background:#53882d}
+
+.plot.wet .soil{filter:brightness(.7) saturate(1.25)}
+
+.plot img{transform-origin:50% 95%;transition:scale .45s;animation:sway 3s ease-in-out infinite alternate}
+.plot:nth-child(odd) img{animation-delay:-2s}
+.grid button:disabled{filter:grayscale(.8);opacity:.6;cursor:default;scale:1}
+.fx{position:fixed;pointer-events:none;z-index:1000;font-size:21px;color:#ffeb65;text-shadow:0 2px 3px #814710;translate:-50% -50%}
+.fx img{width:54px;height:54px;object-fit:scale-down}
+.fx.seed{color:#ffc762;font-size:13px}
+.petal{position:absolute;left:-5%;width:11px;height:6px;background:#ffed98;border-radius:90% 0;pointer-events:none;animation:drift linear infinite;z-index:9}
+@keyframes drift{0%{transform:translate(0,-50px) rotate(0)}35%{transform:translate(40cqw,40px) rotate(360deg)}70%{transform:translate(75cqw,-30px) rotate(620deg)}100%{transform:translate(110cqw,65px) rotate(860deg)}}
+@keyframes bob{50%{translate:0 -5px}}
+@keyframes sway{from{rotate:-3deg}to{rotate:3deg}}
+@media(max-width:620px) and (orientation:portrait){footer{grid-template-columns:repeat(3,1fr)}#xp{display:inline;font-size:9px}}
+
+@media(min-width:621px){
+ header button,footer button,aside button{padding:6px 10px;font-size:13px}
+ footer svg,aside svg{width:24px;height:24px}
+}
+@media(max-width:620px) and (orientation:portrait){
+ aside{top:114px}
+
+ #toast{top:110px}
+}
+.preview,#pal{position:absolute;top:52%;left:43%;display:flex;gap:16px;animation:swim 3s ease-in-out infinite alternate}
+#pal{border:none;box-shadow:none;background:transparent;padding:0;left:39%;top:47%;width:22%;height:22%;animation:sway 2s ease-in-out infinite alternate}
+#pal img{max-width:100%;max-height:100%;filter:drop-shadow(0 6px 4px #274e2570)}
+.petstatus{position:absolute;left:50%;transform:translateX(-50%);top:15%;padding:12px 20px;text-align:center;background:#fff4cee8;border:2px solid #af651e;border-radius:18px;box-shadow:0 3px #724218;font-size:clamp(11px,1.6cqw,14px);white-space:nowrap}
+.petstatus label{display:flex;align-items:center;gap:6px;justify-content:space-between}
+.petstatus meter{width:12cqw;height:19px}
+@media(max-width:620px){.petstatus{padding:5px 10px;top:5%}}
+.lawn{position:absolute;width:20.5%;height:13.1%;transform:translate(-50%,-50%);background:url(assets/land-grass.png) center/100% 100%}
+main:has(.k3) #toast{top:70%}
+#field.k0 .plot{width:14.8%;height:9.53%}
+#field.k0 .plot img{animation:sway 3s ease-in-out infinite alternate;bottom:32%;height:125%}
+.pond,.swimmer,.roamer,.building{position:absolute;display:block;background:none;border:0;border-radius:0;box-shadow:none;padding:0}
+.pond:hover,.swimmer:hover,.roamer:hover,.building:hover{scale:1}
+.swimmer,.roamer{translate:-50% -50%;width:3.8%;height:4.3%;z-index:10}
+.swimmer img,.roamer img,.building img{width:100%;height:100%;object-fit:scale-down;pointer-events:none}
+.swimmer img{animation:glide 4s ease-in-out var(--delay) infinite alternate;filter:drop-shadow(1px 3px 2px #034a6359)}
+@keyframes glide{from{translate:-22% 15%}to{translate:22% -15%}}
+
+.swimmer.unavailable,.roamer[hidden]{display:none}
+.swimmer.vacant{opacity:0}
+.k2 .swimmer.vacant{opacity:1}
+
+.building{translate:-15% -16%;width:23%;height:25%}
+.shed{left:14.38%;top:23.54%}
+.nest{left:62.55%;top:27.52%}
+.roamer img{object-position:bottom center;filter:drop-shadow(0 4px 2px #53360e55)}
+main:has(.k0) footer{left:2%;transform:none;gap:4px}
+main:has(.k0) footer button{min-width:6cqw;font-size:12px;padding:5px 7px}
+@media(max-width:620px) and (orientation:portrait){main:has(.k0) footer{left:2%}}
+.building.feeder{left:15.44%;top:57.3%;width:13.61%;height:16.44%;translate:-55% -60%;z-index:8}
+
+.swimmer:hover,.roamer:hover{z-index:30!important}
+#field.k1{position:absolute;inset:0}
+.roamer{width:8%;height:10.5%;translate:-50% -100%;touch-action:none;user-select:none;cursor:grab}
+.roamer:active{cursor:grabbing}
+@media(max-width:620px) and (orientation:portrait){#field.k1{inset:110px 0}}
+.wide-pond{position:absolute;left:48.166%;top:61.27%;width:75.0965%;height:51.308%;pointer-events:none}
+.wide-pond .pond,.wide-pond canvas{position:absolute;inset:0;width:100%;height:100%;background:none}
+.wide-pond .pond{pointer-events:auto;clip-path:polygon(2% 41%,39% 4%,98% 59%,61% 96%)}
+.wide-pond>canvas{z-index:13}
+
+/* Keep the 1036 x 803 coordinate system for plots inside a larger scene. */
+main:has(#field.k0){width:min(1036px,100vw,140.3766dvh);aspect-ratio:1342/956;background:none}
+#field.k0{position:absolute;inset:0 auto auto 0;width:77.1982%;height:83.9958%}
+.terrain{position:absolute;inset:0;width:129.5367%;height:119.0535%}
+@media(max-width:620px) and (orientation:portrait){
+ main:has(#field.k0){height:calc(71.237vw + 220px);background:#315639}
+ #field.k0{top:110px;height:59.836vw}
+}
+/* Blend along the diagonal between adjacent strips of the original WebP. */
+.wide-pond .pond span{position:absolute;width:57.0694%;height:55.5825%;background:url(assets/pond.webp) center/100% 100% no-repeat;pointer-events:none}
+.wide-pond .pond span:not(:first-child){mask-image:linear-gradient(153.435deg,transparent 43.24%,black 54.32%)}
+.wide-pond .pond span:not(:last-child){clip-path:polygon(0 0,100% 0,100% 30.13%,27.93% 100%,0 100%)}

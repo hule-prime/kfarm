@@ -1,0 +1,11 @@
+const catalog=[[["c1", "Dâu tây", 605, 24, 27, "Dâu tây"], ["c2", "Củ cải trắng", 125, 16, 17, "Củ cải trắng"], ["c3", "Cà rốt", 163, 17, 21, "Cà rốt"], ["c4", "Ngô", 175, 17, 23, "Ngô"], ["c5", "Khoai tây", 188, 18, 24, "Khoai tây"], ["c6", "Cà tím", 237, 20, 25, "Cà tím"], ["c7", "Cà chua", 251, 21, 26, "Cà chua"], ["c8", "Đậu Hà Lan", 266, 22, 27, "Đậu Hà Lan"], ["c9", "Ớt", 296, 24, 28, "Ớt"], ["c10", "Bí ngô", 325, 25, 30, "Bí ngô"]], [["a1001", "Gà", 700, 20, 17, "Trứng gà"], ["a1002", "Thỏ", 1200, 12, 39, "Thỏ con"], ["a1003", "Ngỗng", 900, 20, 19, "Trứng ngỗng"], ["a1004", "Mèo", 3200, 12, 56, "Mèo con"], ["a1005", "Công", 5000, 24, 35, "Công con"]], [["f2", "Cá hề", 650, 15, 90, "Cá hề"], ["f3", "Tôm hùm", 1570, 29, 115, "Tôm hùm"], ["f4", "Cá bướm", 940, 24, 85, "Cá bướm"], ["f5", "Cá hoàng gia", 1100, 27, 85, "Cá hoàng gia"], ["f6", "Cá vẹt", 1340, 28, 100, "Cá vẹt"], ["f7", "Cá đường vương xanh", 741, 20, 78, "Cá đường vương xanh"], ["f8", "Cá bảy màu", 1450, 28, 110, "Cá bảy màu"], ["f9", "Cá hổ", 1200, 25, 100, "Cá hổ"], ["f10", "Rùa xanh", 2025, 30, 145, "Rùa xanh"], ["f14", "Cá heo", 8200, 25, 700, "Cá heo"]]]
+const art={"c1": ".webp", "c2": ".webp", "c3": ".webp", "c4": ".webp", "c5": ".webp", "c6": ".webp", "c7": ".webp", "c8": ".webp", "c9": ".webp", "c10": ".webp", "a1001": ".webp", "a1002": ".webp", "a1003": ".webp", "a1004": ".webp", "a1005": ".webp", "f2": ".webp", "f3": ".webp", "f4": ".webp", "f5": ".webp", "f6": ".webp", "f7": ".webp", "f8": ".webp", "f9": ".webp", "f10": ".webp", "f14": ".webp"}
+const gates=[1,3,5],order=[7,8,13,14,1,2,9,15,3,6,12,0,4,10,16,5,11,17,18,19,20,21,22,23]
+const items=Object.fromEntries(catalog.flat().map(row=>[row[0],row]))
+const unlock={c1:2,c2:1,c3:1}
+catalog.forEach((group,k)=>group.forEach(([id],i)=>unlock[id]??=gates[k]+Math.floor(i/2)))
+const levelOf=xp=>Math.floor((1+Math.sqrt(1+xp/10))/2)
+const plotLevelFor=(k,i)=>gates[k]+Math.max(0,Math.ceil((order.indexOf(i)-3)/2))
+const goods={shirt:['Áo xanh','👕',3],dress:['Váy hoa','👗',6],bike:['Xe đạp','🚲',9],car:['Ô tô','🚙',24],home:['Nhà vườn','🏡',36],villa:['Biệt thự','🏰',72]}
+const category=id=>Object.keys(goods).indexOf(id)>>1
+globalThis.kfarmRules={catalog,items,unlock,gates,levelOf,plotLevelFor,goods,category}

@@ -1,0 +1,23 @@
+{
+  "name": "kfarmbot",
+  "version": "1.0.0",
+  "description": "",
+  "main": "bot.mjs",
+  "scripts": {
+    "test": "node --test *.test.mjs",
+    "start": "node --env-file-if-exists=.env bot.mjs",
+    "demo": "node demo.mjs",
+    "bundle": "node publish.mjs",
+    "upload": "node --env-file-if-exists=.env publish.mjs --upload"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "dependencies": {
+    "ws": "^8.23.4"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "private": true
+}
